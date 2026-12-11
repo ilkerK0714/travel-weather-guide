@@ -7,6 +7,24 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <header>
+      <h1>Travel Weather Guide</h1>
+    </header>
+    <main>
+      <form>
+        <label for="city">City</label>
+        <input
+          id="city"
+          name="city"
+          type="text"
+          placeholder="Enter a city"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+      <p id="message"></p>
+      <section id="results"></section>
+    </main>
     <script src="js/app.js"></script>
   </body>
 </html>
