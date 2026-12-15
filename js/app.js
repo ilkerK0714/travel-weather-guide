@@ -1,6 +1,27 @@
 const searchForm = document.querySelector('form');
 const cityInput = document.querySelector('#city');
 const message = document.querySelector('#message');
+const results = document.querySelector('#results');
+
+function displayForecast(daily) {
+  results.textContent = '';
+
+  daily.time.forEach((date, index) => {
+    const card = document.createElement('article');
+
+    const day = document.createElement('h3');
+    day.textContent = date;
+
+    const max = document.createElement('p');
+    max.textContent = `High: ${daily.temperature_2m_max[index]}°C`;
+
+    const min = document.createElement('p');
+    min.textContent = `Low: ${daily.temperature_2m_min[index]}°C`;
+
+    card.append(day, max, min);
+    results.append(card);
+  });
+}
 
 searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -28,7 +49,7 @@ searchForm.addEventListener('submit', async (event) => {
       throw new Error(`HTTP ${forecastResponse.status}`);
     }
     const forecastData = await forecastResponse.json();
-    console.log(forecastData);
+    displayForecast(forecastData.daily);
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
     console.error(error);
