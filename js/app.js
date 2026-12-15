@@ -21,7 +21,14 @@ searchForm.addEventListener('submit', async (event) => {
     }
     message.textContent = '';
     const { name, country, latitude, longitude } = place;
-    console.log(name, country, latitude, longitude);
+    const forecastResponse = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,
+    );
+    if (!forecastResponse.ok) {
+      throw new Error(`HTTP ${forecastResponse.status}`);
+    }
+    const forecastData = await forecastResponse.json();
+    console.log(forecastData);
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
     console.error(error);
