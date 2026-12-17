@@ -3,8 +3,12 @@ const cityInput = document.querySelector('#city');
 const message = document.querySelector('#message');
 const results = document.querySelector('#results');
 
-function displayForecast(daily) {
+function displayForecast(title, daily) {
   results.textContent = '';
+
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  results.append(heading);
 
   daily.time.forEach((date, index) => {
     const card = document.createElement('article');
@@ -49,7 +53,7 @@ searchForm.addEventListener('submit', async (event) => {
       throw new Error(`HTTP ${forecastResponse.status}`);
     }
     const forecastData = await forecastResponse.json();
-    displayForecast(forecastData.daily);
+    displayForecast(`${name}, ${country}`, forecastData.daily);
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
     console.error(error);
