@@ -2,6 +2,27 @@ const searchForm = document.querySelector('form');
 const cityInput = document.querySelector('#city');
 const message = document.querySelector('#message');
 const results = document.querySelector('#results');
+const WEATHER_CODES = {
+  0: 'Clear sky',
+  1: 'Mainly clear',
+  2: 'Partly cloudy',
+  3: 'Overcast',
+  45: 'Fog',
+  48: 'Rime fog',
+  51: 'Light drizzle',
+  53: 'Drizzle',
+  55: 'Heavy drizzle',
+  61: 'Light rain',
+  63: 'Rain',
+  65: 'Heavy rain',
+  71: 'Light snow',
+  73: 'Snow',
+  75: 'Heavy snow',
+  80: 'Light showers',
+  81: 'Showers',
+  82: 'Heavy showers',
+  95: 'Thunderstorm',
+};
 
 function displayForecast(title, daily) {
   results.textContent = '';
@@ -22,7 +43,10 @@ function displayForecast(title, daily) {
     const min = document.createElement('p');
     min.textContent = `Low: ${daily.temperature_2m_min[index]}°C`;
 
-    card.append(day, max, min);
+    const condition = document.createElement('p');
+    condition.textContent =
+      WEATHER_CODES[daily.weather_code[index]] ?? 'Unknown';
+    card.append(day, condition, max, min);
     results.append(card);
   });
 }
