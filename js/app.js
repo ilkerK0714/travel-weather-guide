@@ -55,6 +55,7 @@ searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const city = cityInput.value.trim();
   message.textContent = 'Loading...';
+  results.textContent = '';
   try {
     const response = await fetch(
       `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`,
@@ -68,7 +69,6 @@ searchForm.addEventListener('submit', async (event) => {
       message.textContent = 'City not found';
       return;
     }
-    message.textContent = '';
     const { name, country, latitude, longitude } = place;
     const forecastResponse = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,
@@ -78,6 +78,7 @@ searchForm.addEventListener('submit', async (event) => {
     }
     const forecastData = await forecastResponse.json();
     displayForecast(`${name}, ${country}`, forecastData.daily);
+    message.textContent = '';
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
     console.error(error);
