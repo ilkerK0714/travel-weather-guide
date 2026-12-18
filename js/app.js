@@ -24,6 +24,24 @@ const WEATHER_CODES = {
   95: 'Thunderstorm',
 };
 
+let favorites = JSON.parse(localStorage.getItem('favorites')) ?? [];
+
+function addFavorite(place) {
+  const { name, country, latitude, longitude } = place;
+
+  const alreadySaved = favorites.some(
+    (item) => item.name === name && item.country === country,
+  );
+  if (alreadySaved) {
+    message.textContent = `${name} is already in your favorites.`;
+    return;
+  }
+
+  favorites.push({ name, country, latitude, longitude });
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+  message.textContent = `${name} added to favorites.`;
+}
+
 function displayForecast(title, daily) {
   results.textContent = '';
 
@@ -78,6 +96,11 @@ searchForm.addEventListener('submit', async (event) => {
     }
     const forecastData = await forecastResponse.json();
     displayForecast(`${name}, ${country}`, forecastData.daily);
+    const favoriteButton = document.createElement('button');
+    favoriteButton.type = 'button';
+    favoriteButton.textContent = 'Add to favorites';
+    favoriteButton.addEventListener('click', () => addFavorite(place));
+    results.append(favoriteButton);
     message.textContent = '';
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
