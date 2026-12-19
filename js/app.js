@@ -2,6 +2,7 @@ const searchForm = document.querySelector('form');
 const cityInput = document.querySelector('#city');
 const message = document.querySelector('#message');
 const results = document.querySelector('#results');
+const favoritesList = document.querySelector('#favorites-list');
 const WEATHER_CODES = {
   0: 'Clear sky',
   1: 'Mainly clear',
@@ -26,6 +27,16 @@ const WEATHER_CODES = {
 
 let favorites = JSON.parse(localStorage.getItem('favorites')) ?? [];
 
+function renderFavorites() {
+  favoritesList.textContent = '';
+
+  favorites.forEach((favorite) => {
+    const item = document.createElement('li');
+    item.textContent = `${favorite.name}, ${favorite.country}`;
+    favoritesList.append(item);
+  });
+}
+
 function addFavorite(place) {
   const { name, country, latitude, longitude } = place;
 
@@ -39,6 +50,7 @@ function addFavorite(place) {
 
   favorites.push({ name, country, latitude, longitude });
   localStorage.setItem('favorites', JSON.stringify(favorites));
+  renderFavorites();
   message.textContent = `${name} added to favorites.`;
 }
 
@@ -107,3 +119,4 @@ searchForm.addEventListener('submit', async (event) => {
     console.error(error);
   }
 });
+renderFavorites();
