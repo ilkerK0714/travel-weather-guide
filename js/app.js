@@ -81,6 +81,31 @@ function displayForecast(title, daily) {
   });
 }
 
+async function showForecast(place) {
+  message.textContent = 'Loading...';
+  results.textContent = '';
+  try {
+    const { name, country, latitude, longitude } = place;
+    const forecastResponse = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,
+    );
+    if (!forecastResponse.ok) {
+      throw new Error(`HTTP ${forecastResponse.status}`);
+    }
+    const forecastData = await forecastResponse.json();
+    displayForecast(`${name}, ${country}`, forecastData.daily);
+    const favoriteButton = document.createElement('button');
+    favoriteButton.type = 'button';
+    favoriteButton.textContent = 'Add to favorites';
+    favoriteButton.addEventListener('click', () => addFavorite(place));
+    results.append(favoriteButton);
+    message.textContent = '';
+  } catch (error) {
+    message.textContent = 'Something went wrong. Please try again.';
+    console.error(error);
+  }
+}
+
 searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const city = cityInput.value.trim();
@@ -99,21 +124,7 @@ searchForm.addEventListener('submit', async (event) => {
       message.textContent = 'City not found';
       return;
     }
-    const { name, country, latitude, longitude } = place;
-    const forecastResponse = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,
-    );
-    if (!forecastResponse.ok) {
-      throw new Error(`HTTP ${forecastResponse.status}`);
-    }
-    const forecastData = await forecastResponse.json();
-    displayForecast(`${name}, ${country}`, forecastData.daily);
-    const favoriteButton = document.createElement('button');
-    favoriteButton.type = 'button';
-    favoriteButton.textContent = 'Add to favorites';
-    favoriteButton.addEventListener('click', () => addFavorite(place));
-    results.append(favoriteButton);
-    message.textContent = '';
+    await showForecast(place);
   } catch (error) {
     message.textContent = 'Something went wrong. Please try again.';
     console.error(error);
