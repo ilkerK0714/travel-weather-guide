@@ -36,9 +36,21 @@ function renderFavorites() {
     openButton.type = 'button';
     openButton.textContent = `${favorite.name}, ${favorite.country}`;
     openButton.addEventListener('click', () => showForecast(favorite));
-    item.append(openButton);
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.textContent = 'Remove';
+    removeButton.addEventListener('click', () => removeFavorite(favorite));
+    item.append(openButton, removeButton);
     favoritesList.append(item);
   });
+}
+
+function removeFavorite(place) {
+  favorites = favorites.filter(
+    (item) => !(item.name === place.name && item.country === place.country),
+  );
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+  renderFavorites();
 }
 
 function addFavorite(place) {
