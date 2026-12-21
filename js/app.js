@@ -32,7 +32,11 @@ function renderFavorites() {
 
   favorites.forEach((favorite) => {
     const item = document.createElement('li');
-    item.textContent = `${favorite.name}, ${favorite.country}`;
+    const openButton = document.createElement('button');
+    openButton.type = 'button';
+    openButton.textContent = `${favorite.name}, ${favorite.country}`;
+    openButton.addEventListener('click', () => showForecast(favorite));
+    item.append(openButton);
     favoritesList.append(item);
   });
 }
