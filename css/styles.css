@@ -20,3 +20,38 @@ main {
 #favorites-list:empty::before {
   content: 'No favorites yet.';
 }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  min-width: 12rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid #6b7a90;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  border: none;
+  border-radius: 6px;
+  background: #1d4f91;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #163f73;
+}
+
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
