@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: #f4f7fb;
+  color: #1b2430;
+}
+
+header,
+main {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+#favorites-list:empty::before {
+  content: 'No favorites yet.';
+}
