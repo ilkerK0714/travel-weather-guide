@@ -55,3 +55,39 @@ button:hover {
   outline: 3px solid #b45309;
   outline-offset: 2px;
 }
+
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.5rem;
+}
+
+#results h2,
+#results > button {
+  grid-column: 1 / -1;
+}
+
+article {
+  padding: 0.75rem;
+  background: white;
+  border: 1px solid #d5dbe6;
+  border-radius: 8px;
+  text-align: center;
+}
+
+article h3,
+article p {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+
+#favorites-list {
+  list-style: none;
+  padding: 0;
+}
+
+#favorites-list li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
