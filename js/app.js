@@ -4,25 +4,25 @@ const message = document.querySelector('#message');
 const results = document.querySelector('#results');
 const favoritesList = document.querySelector('#favorites-list');
 const WEATHER_CODES = {
-  0: 'Clear sky',
-  1: 'Mainly clear',
-  2: 'Partly cloudy',
-  3: 'Overcast',
-  45: 'Fog',
-  48: 'Rime fog',
-  51: 'Light drizzle',
-  53: 'Drizzle',
-  55: 'Heavy drizzle',
-  61: 'Light rain',
-  63: 'Rain',
-  65: 'Heavy rain',
-  71: 'Light snow',
-  73: 'Snow',
-  75: 'Heavy snow',
-  80: 'Light showers',
-  81: 'Showers',
-  82: 'Heavy showers',
-  95: 'Thunderstorm',
+  0: '☀️ Clear sky',
+  1: '🌤️ Mainly clear',
+  2: '⛅ Partly cloudy',
+  3: '☁️ Overcast',
+  45: '🌫️ Fog',
+  48: '🌫️ Rime fog',
+  51: '🌦️ Light drizzle',
+  53: '🌦️ Drizzle',
+  55: '🌧️ Heavy drizzle',
+  61: '🌦️ Light rain',
+  63: '🌧️ Rain',
+  65: '🌧️ Heavy rain',
+  71: '🌨️ Light snow',
+  73: '🌨️ Snow',
+  75: '❄️ Heavy snow',
+  80: '🌦️ Light showers',
+  81: '🌧️ Showers',
+  82: '🌧️ Heavy showers',
+  95: '⛈️ Thunderstorm',
 };
 
 let favorites = JSON.parse(localStorage.getItem('favorites')) ?? [];
@@ -81,7 +81,11 @@ function displayForecast(title, daily) {
     const card = document.createElement('article');
 
     const day = document.createElement('h3');
-    day.textContent = date;
+    day.textContent = new Date(`${date}T00:00`).toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
 
     const max = document.createElement('p');
     max.textContent = `High: ${daily.temperature_2m_max[index]}°C`;
