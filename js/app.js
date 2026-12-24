@@ -39,6 +39,7 @@ function renderFavorites() {
     const removeButton = document.createElement('button');
     removeButton.type = 'button';
     removeButton.textContent = 'Remove';
+    removeButton.setAttribute('aria-label', `Remove ${favorite.name}`);
     removeButton.addEventListener('click', () => removeFavorite(favorite));
     item.append(openButton, removeButton);
     favoritesList.append(item);
