@@ -104,3 +104,12 @@ article h3 {
 article h3 + p {
   min-height: 3em;
 }
+#favorites-list button:last-child {
+  background: white;
+  color: #1d4f91;
+  border: 1px solid #1d4f91;
+}
+
+#favorites-list button:last-child:hover {
+  background: #e8eef7;
+}
