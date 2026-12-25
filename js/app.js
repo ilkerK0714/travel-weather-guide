@@ -152,3 +152,37 @@ searchForm.addEventListener('submit', async (event) => {
   }
 });
 renderFavorites();
+
+const currencyForm = document.querySelector('#currency-form');
+const amountInput = document.querySelector('#amount');
+const fromSelect = document.querySelector('#from');
+const toSelect = document.querySelector('#to');
+const currencyResult = document.querySelector('#currency-result');
+
+currencyForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const amount = amountInput.value;
+  const from = fromSelect.value;
+  const to = toSelect.value;
+
+  if (from === to) {
+    currencyResult.textContent = 'Please choose two different currencies.';
+    return;
+  }
+
+  currencyResult.textContent = 'Loading...';
+
+  try {
+    const response = await fetch(
+      `https://api.frankfurter.dev/v1/latest?amount=${amount}&base=${from}&symbols=${to}`,
+    );
+    if (!response.ok) {
+      throw new Error('Request failed');
+    }
+    const data = await response.json();
+    currencyResult.textContent = `${amount} ${from} = ${data.rates[to]} ${to}`;
+  } catch (error) {
+    currencyResult.textContent = 'Something went wrong. Please try again.';
+  }
+});
