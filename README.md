@@ -9,6 +9,7 @@ Search a city and see its weather forecast. Built with HTML, CSS and JavaScript 
 - Save favorite cities (they stay after page reload)
 - Open or remove a favorite city
 - Loading and error messages
+- Convert money between EUR, USD, GBP and TRY
 
 ## How to use
 
@@ -25,6 +26,7 @@ Search a city and see its weather forecast. Built with HTML, CSS and JavaScript 
 
 - HTML, CSS and JavaScript
 - [Open-Meteo API](https://open-meteo.com/) (no API key needed)
+- [Frankfurter API](https://frankfurter.dev/) for exchange rates (no API key needed)
 
 ## What I learned
 

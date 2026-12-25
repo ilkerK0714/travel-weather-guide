@@ -113,3 +113,15 @@ article h3 + p {
 #favorites-list button:last-child:hover {
   background: #e8eef7;
 }
+
+select {
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #6b7a90;
+  border-radius: 6px;
+  background: white;
+}
+
+#currency-result {
+  font-weight: bold;
+}
